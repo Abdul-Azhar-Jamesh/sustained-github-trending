@@ -12,7 +12,7 @@ When a repository suddenly trends, does early attention convert into contributio
 
 ## Approach
 
-We use January 2025 GH Archive events in rolling windows:
+We first try October 2026 GitHub events from OpenDigger's hourly archive at `gharchive.open-digger.net`, in rolling windows:
 
 - 14-day baseline
 - 7-day burst, with features from the first 48 hours
@@ -41,6 +41,10 @@ The model trains on an earlier burst cohort and tests on a later one. We report 
 
 Day 1, 29 December 2026: repository, README and build plan created. No results are claimed yet.
 
-The first half of the project is planned by 20 January 2027: the data pipeline, burst detection, funnel and suspicion features, and sustained-interest labels working on a sample. The full-month run, final ML results, scaling comparison and dashboard come after that.
+Sample checks on 29 December 2026 found that OpenDigger files are bucketed by observed time, not event `created_at`, and raw data is roughly 10 GB/day. So the pipeline streams and filters hourly files, verifies each manifest, de-duplicates by event ID, buckets by `created_at`, and downloads a 7-day arrival buffer after the follow-up window. Raw files are not stored locally.
+
+If the 2026 pipeline proves too hard or not doable at the halfway gate, we fall back to January 2025 GH Archive data, which sample checks found cleaner and about four times smaller. The research question and method stay the same either way.
+
+The first half of the project is planned by 20 January 2027: the data pipeline, burst detection, funnel and suspicion features, and sustained-interest labels working on a sample, plus a clear 2026-vs-2025 feasibility decision. The full run, final ML results, scaling comparison and dashboard come after that.
 
 See [docs/PLAN.md](docs/PLAN.md) for the daily build plan.
