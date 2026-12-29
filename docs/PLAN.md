@@ -7,8 +7,8 @@ One small part is committed each day. Before each day's work, open questions for
 Goal for this half: the data pipeline, burst detection, funnel and suspicion features, and sustained-interest labels working end to end on a sample.
 
 - [x] 29 Dec: Day 1 repository, README and plan
-- [ ] 30 Dec: Dataset notes and hourly-file manifest
-- [ ] 31 Dec: Sample-hour download and file checks
+- [ ] 30 Dec: OpenDigger dataset notes, manifest check and fallback gate
+- [ ] 31 Dec: Sample-hour streaming filter and event-time checks
 - [ ] 1 Jan: Event schema and sample parser
 - [ ] 2 Jan: Cleaning and de-duplication job
 - [ ] 3 Jan: Parquet writer partitioned by date
@@ -28,11 +28,11 @@ Goal for this half: the data pipeline, burst detection, funnel and suspicion fea
 - [ ] 17 Jan: MapReduce baseline event count
 - [ ] 18 Jan: Scaling harness for sample sizes
 - [ ] 19 Jan: MongoDB result schema and sample export
-- [ ] 20 Jan: Halfway review, cleanup and README update
+- [ ] 20 Jan: Halfway review, 2026 feasibility gate, cleanup and README update
 
 ## Second half: after 20 January 2027
 
-- Full January 2025 run
+- Full October 2026 OpenDigger run if the feasibility gate passes; otherwise full January 2025 GH Archive fallback run
 - Final ablation results and error checks
 - MapReduce vs Spark scaling comparison
 - Staying-power dashboard
@@ -45,3 +45,5 @@ Goal for this half: the data pipeline, burst detection, funnel and suspicion fea
 - Forks are a weak contribution signal and do not prove contribution.
 - Sustained interest is reported as a proxy, not as proven real interest.
 - Exact downloaded size and record count are reported after download, not estimated as final values.
+- OpenDigger files are bucketed by observed time. Bucket events by `created_at`, de-duplicate by event ID, and include a 7-day arrival buffer after follow-up.
+- Fall back to January 2025 only if 2026 is really too hard or not doable: for example, missing hours or late target events make windows unreliable, streaming/filtering cannot finish the full span in available time/storage, or filtered data is too large for the available cluster. Record the measured reason before switching.
