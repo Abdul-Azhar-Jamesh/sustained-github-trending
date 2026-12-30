@@ -7,7 +7,7 @@ One small part is committed each day. Before each day's work, open questions for
 Goal for this half: the data pipeline, burst detection, funnel and suspicion features, and sustained-interest labels working end to end on a sample.
 
 - [x] 29 Dec: Day 1 repository, README and plan
-- [ ] 30 Dec: OpenDigger dataset notes, manifest check and fallback gate
+- [x] 30 Dec: OpenDigger dataset notes, manifest check and fallback gate
 - [ ] 31 Dec: Sample-hour streaming filter and event-time checks
 - [ ] 1 Jan: Event schema and sample parser
 - [ ] 2 Jan: Cleaning and de-duplication job
