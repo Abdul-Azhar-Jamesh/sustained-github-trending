@@ -8,7 +8,7 @@ Goal for this half: the data pipeline, burst detection, funnel and suspicion fea
 
 - [x] 29 Dec: Day 1 repository, README and plan
 - [x] 30 Dec: OpenDigger dataset notes, manifest check and fallback gate
-- [ ] 31 Dec: Sample-hour streaming filter and event-time checks
+- [x] 31 Dec: Sample-hour streaming filter and event-time checks
 - [ ] 1 Jan: Event schema and sample parser
 - [ ] 2 Jan: Cleaning and de-duplication job
 - [ ] 3 Jan: Parquet writer partitioned by date
